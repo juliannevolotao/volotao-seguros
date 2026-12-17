@@ -22,6 +22,7 @@ export const ICON_PATHS = {
   wallet: "M4 8h14a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4zM4 8V6h12M16.5 13h.6",
   cycle: "M19 12a7 7 0 1 1-2-4.9M19 6v4h-4",
   checkmark: "M20 6L9 17l-5-5",
+  chevronDown: "M6 9l6 6 6-6",
   search: "M11 3.5a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15z M16 16l4 4",
   close: "M6 6l12 12M18 6L6 18",
   arrowRight: "M5 12h13M13 6l6 6-6 6",

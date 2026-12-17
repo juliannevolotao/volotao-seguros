@@ -12,6 +12,7 @@ const NAV_ITEMS = [
   { id: "servicos", label: "Serviços" },
   { id: "seguradoras", label: "Seguradoras Parceiras" },
   { id: "sobre", label: "Sobre" },
+  { id: "duvidas", label: "Dúvidas" },
   { id: "contato", label: "Contato" },
 ];
 
@@ -19,7 +20,7 @@ export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const progress = useScrollProgress();
-  const active = useActiveSection(["topo", "servicos", "seguradoras", "sobre", "contato"]);
+  const active = useActiveSection(["topo", "servicos", "seguradoras", "sobre", "duvidas", "contato"]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);

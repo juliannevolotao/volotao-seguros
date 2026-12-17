@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
-import { siteUrl } from "@/lib/seo";
+import { siteDescription, siteTitle, siteUrl } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 import "./globals.css";
 
@@ -11,9 +11,8 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const title = `${siteConfig.fullName} | Seguro Auto, Saúde e Consórcio em São Vicente - SP`;
-const description =
-  "Mais de 15 anos protegendo o que é importante para você. Cotação comparativa de seguro auto, seguro saúde, consórcio, seguro residencial e empresarial com atendimento humano em São Vicente - SP.";
+const title = siteTitle;
+const description = siteDescription;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -29,6 +28,8 @@ export const metadata: Metadata = {
     "seguro empresarial",
     "corretora de seguros São Vicente",
     "corretora de seguros SP",
+    "cotação de seguro online",
+    "corretora de seguros perto de mim",
     siteConfig.fullName,
   ],
   authors: [{ name: siteConfig.fullName }],
