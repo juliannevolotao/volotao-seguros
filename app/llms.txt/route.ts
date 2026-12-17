@@ -24,11 +24,13 @@ export async function GET() {
 
   const body = `# ${siteConfig.fullName}
 
-> Corretora de seguros e consórcios com mais de ${siteConfig.yearsInMarket} anos de mercado, em São Vicente - SP, Brasil. Compara coberturas e preços entre seguradoras parceiras e retorna uma cotação em até 24 horas úteis.
+> Corretora de seguros e consórcios com mais de ${siteConfig.yearsInMarket} anos de mercado, sediada em São Vicente - SP, Brasil, atendendo também ${siteConfig.serviceArea.cities.filter((c) => c !== "São Vicente").join(", ")} e demais cidades da ${siteConfig.serviceArea.region}. Compara coberturas e preços entre seguradoras parceiras e retorna uma cotação em até 24 horas úteis.
 
 ## Dados de contato
 - Site: ${siteUrl}
-- Endereço: ${siteConfig.address.line1}, ${siteConfig.address.line2}
+- Endereço (sede): ${siteConfig.address.line1}, ${siteConfig.address.line2}
+- Área de atendimento: ${siteConfig.serviceArea.cities.join(", ")} e demais cidades da ${siteConfig.serviceArea.region}
+- Google Maps: ${siteConfig.googleMapsUrl}
 - Telefone / WhatsApp: ${siteConfig.phones[0]}
 - E-mail: ${siteConfig.contactEmail}
 - Horário de atendimento: ${siteConfig.hours}

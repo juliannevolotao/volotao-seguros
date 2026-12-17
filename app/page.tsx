@@ -12,7 +12,7 @@ import { FAQ } from "@/components/sections/FAQ";
 import { ProposalForm } from "@/components/sections/ProposalForm";
 import { Contact } from "@/components/sections/Contact";
 import { FAQ_ITEMS } from "@/lib/faq";
-import { siteDescription, siteUrl } from "@/lib/seo";
+import { siteDescription, siteTitle, siteUrl } from "@/lib/seo";
 import { CATEGORIES, SERVICES } from "@/lib/services";
 import { siteConfig } from "@/lib/site-config";
 
@@ -38,7 +38,11 @@ const structuredData = {
         postalCode: "11310-500",
         addressCountry: "BR",
       },
-      areaServed: "São Vicente, SP",
+      hasMap: siteConfig.googleMapsUrl,
+      areaServed: [
+        ...siteConfig.serviceArea.cities.map((name) => ({ "@type": "City", name })),
+        { "@type": "AdministrativeArea", name: siteConfig.serviceArea.region },
+      ],
       openingHoursSpecification: {
         "@type": "OpeningHoursSpecification",
         dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
@@ -72,6 +76,24 @@ const structuredData = {
         acceptedAnswer: { "@type": "Answer", text: item.answer },
       })),
     },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      name: siteConfig.fullName,
+      url: siteUrl,
+      publisher: { "@id": `${siteUrl}/#organization` },
+      inLanguage: "pt-BR",
+    },
+    {
+      "@type": "WebPage",
+      "@id": `${siteUrl}/#webpage`,
+      url: siteUrl,
+      name: siteTitle,
+      description: siteDescription,
+      isPartOf: { "@id": `${siteUrl}/#website` },
+      about: { "@id": `${siteUrl}/#organization` },
+      inLanguage: "pt-BR",
+    },
   ],
 };
 
@@ -83,14 +105,16 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       <Header />
-      <Hero />
-      <Highlights />
-      <ServiceCatalog />
-      <Insurers />
-      <About />
-      <FAQ />
-      <ProposalForm />
-      <Contact />
+      <main>
+        <Hero />
+        <Highlights />
+        <ServiceCatalog />
+        <Insurers />
+        <About />
+        <FAQ />
+        <ProposalForm />
+        <Contact />
+      </main>
       <Footer />
       <WhatsAppButton />
       <ServiceModal />

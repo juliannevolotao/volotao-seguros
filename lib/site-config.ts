@@ -10,6 +10,14 @@ export const siteConfig = {
     line1: "R. Benjamin Constant, 61",
     line2: "Centro, São Vicente - SP, 11310-500",
   },
+  // The physical office is in São Vicente; commercial coverage also reaches
+  // Santos and the rest of the Baixada Santista — used for areaServed/copy,
+  // kept separate from the office `address` above so NAP data stays exact.
+  serviceArea: {
+    cities: ["São Vicente", "Santos"],
+    region: "Baixada Santista",
+  },
+  googleMapsUrl: "https://maps.app.goo.gl/W4TPCz37afyACteF8",
   hours: "Segunda a sexta, das 9h às 18h",
   social: {
     instagram: "https://www.instagram.com/volotaoseguros",

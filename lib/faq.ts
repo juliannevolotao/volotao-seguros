@@ -33,4 +33,8 @@ export const FAQ_ITEMS: FaqItem[] = [
     question: "Onde fica a Volotão e qual o horário de atendimento?",
     answer: `Estamos na ${siteConfig.address.line1}, ${siteConfig.address.line2}. O atendimento é ${siteConfig.hours.toLowerCase()}, mas você pode mandar uma mensagem pelo WhatsApp a qualquer horário que retornamos assim que possível.`,
   },
+  {
+    question: "A Volotão atende apenas São Vicente?",
+    answer: `Não. Nossa sede fica em São Vicente, mas atendemos também ${siteConfig.serviceArea.cities.filter((c) => c !== "São Vicente").join(", ")} e demais cidades da ${siteConfig.serviceArea.region}. Fale com a gente pelo WhatsApp informando sua cidade para confirmarmos o atendimento.`,
+  },
 ];

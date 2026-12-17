@@ -31,7 +31,8 @@ export function About() {
             </h2>
             <p className="mt-[18px] text-[16.5px] leading-[1.7] text-ink-700">
               São mais de {siteConfig.yearsInMarket} anos no mercado de seguros construindo
-              relações de confiança com famílias e empresas. Cuidamos de todo o processo:
+              relações de confiança com famílias e empresas em {siteConfig.serviceArea.cities.join(", ")}{" "}
+              e demais cidades da {siteConfig.serviceArea.region}. Cuidamos de todo o processo:
               entendemos sua necessidade, comparamos as seguradoras, explicamos cada cobertura em
               linguagem simples e acompanhamos você no momento em que mais importa — o do
               sinistro.

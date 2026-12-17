@@ -12,6 +12,7 @@ type Highlight = {
   service: string;
   title: string;
   description: string;
+  imageAlt: string;
   icon: IconName;
   image: string;
   variant: "primary" | "default";
@@ -22,6 +23,7 @@ const HIGHLIGHTS: Highlight[] = [
     service: "Consórcio",
     title: "Consórcio",
     description: "Conquiste seu carro ou imóvel sem juros, com parcelas que cabem no seu planejamento.",
+    imageAlt: "Consórcio de veículos e imóveis Volotão Corretora de Seguros",
     icon: "cycle",
     image: "consorcio",
     variant: "primary",
@@ -30,6 +32,7 @@ const HIGHLIGHTS: Highlight[] = [
     service: "Auto",
     title: "Seguro Veículo",
     description: "Colisão, roubo, terceiros, carro reserva e assistência 24h, com a melhor cotação entre as seguradoras.",
+    imageAlt: "Seguro de veículo Volotão Corretora de Seguros",
     icon: "car",
     image: "segurocarro",
     variant: "default",
@@ -38,6 +41,7 @@ const HIGHLIGHTS: Highlight[] = [
     service: "Seguro Saúde",
     title: "Seguro Saúde",
     description: "Planos individuais, familiares e empresariais com a rede credenciada certa para o seu perfil.",
+    imageAlt: "Seguro saúde Volotão Corretora de Seguros",
     icon: "health",
     image: "segurosaude",
     variant: "default",
@@ -65,7 +69,7 @@ function HighlightCard({ item }: { item: Highlight }) {
         />
         <Image
           src={`/images/${item.image}.jpg`}
-          alt={item.description}
+          alt={item.imageAlt}
           fill
           sizes="(min-width: 768px) 33vw, 84vw"
           className="object-cover"

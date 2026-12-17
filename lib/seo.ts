@@ -9,6 +9,6 @@ export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.volotao
 // Shared by app/layout.tsx (meta title/description, OG/Twitter) and
 // app/page.tsx (JSON-LD description) so they can't drift apart.
 export const siteTitle =
-  "Volotão Corretora de Seguros | Seguro Auto, Saúde e Consórcio em São Vicente - SP";
+  "Volotão Corretora de Seguros | Seguro Auto, Saúde e Consórcio em São Vicente, Santos e Baixada Santista";
 export const siteDescription =
-  "Mais de 15 anos protegendo o que é importante para você. Cotação comparativa de seguro auto, seguro saúde, consórcio, seguro residencial e empresarial com atendimento humano em São Vicente - SP.";
+  "Mais de 15 anos protegendo o que é importante para você. Cotação comparativa de seguro auto, seguro saúde, consórcio, seguro residencial e empresarial, com atendimento humano em São Vicente, Santos e demais cidades da Baixada Santista.";

@@ -53,6 +53,11 @@ export function Contact() {
                 ),
               },
               {
+                icon: "pin" as const,
+                label: "Área de atendimento",
+                content: `${siteConfig.serviceArea.cities.join(", ")} e demais cidades da ${siteConfig.serviceArea.region}`,
+              },
+              {
                 icon: "handset" as const,
                 label: "Telefone",
                 content: siteConfig.phones.join(" · "),
@@ -120,6 +125,15 @@ export function Contact() {
             loading="lazy"
             referrerPolicy="strict-origin-when-cross-origin"
           ></iframe>
+          <a
+            href={siteConfig.googleMapsUrl}
+            target="_blank"
+            rel="noopener"
+            className="mt-3 inline-flex items-center gap-2 text-[14.5px] font-bold text-brand-600 hover:text-brand-800"
+          >
+            <Icon name="pin" size={17} strokeWidth={2} />
+            Ver no Google Maps
+          </a>
         </Reveal>
       </div>
     </section>

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
+import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { siteDescription, siteTitle, siteUrl } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 import "./globals.css";
@@ -20,14 +21,18 @@ export const metadata: Metadata = {
   description,
   keywords: [
     "corretora de seguros",
+    "corretora de seguros Santos",
+    "corretora de seguros São Vicente",
+    "corretora de seguros Baixada Santista",
     "seguro auto",
+    "seguro auto Santos",
     "seguro de carro",
     "seguro saúde",
-    "consórcio",
     "seguro residencial",
+    "seguro residencial Santos",
     "seguro empresarial",
-    "corretora de seguros São Vicente",
-    "corretora de seguros SP",
+    "seguro empresarial Baixada Santista",
+    "consórcio",
     "cotação de seguro online",
     "corretora de seguros perto de mim",
     siteConfig.fullName,
@@ -47,6 +52,14 @@ export const metadata: Metadata = {
       "max-image-preview": "large",
       "max-snippet": -1,
     },
+  },
+  // Only emitted once the real codes exist (see .env.example) — leaving these
+  // env vars unset keeps the tags out entirely instead of shipping empty ones.
+  verification: {
+    google: process.env.NEXT_PUBLIC_GSC_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_BING_VERIFICATION
+      ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION }
+      : undefined,
   },
   openGraph: {
     type: "website",
@@ -76,7 +89,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="pt-BR" className={jakarta.variable}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <GoogleAnalytics />
+      </body>
     </html>
   );
 }
