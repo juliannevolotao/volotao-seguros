@@ -7,6 +7,7 @@ import { Highlights } from "@/components/sections/Highlights";
 import { ServiceCatalog } from "@/components/sections/ServiceCatalog";
 import { ServiceModal } from "@/components/sections/ServiceModal";
 import { Insurers } from "@/components/sections/Insurers";
+import { Testimonials } from "@/components/sections/Testimonials";
 import { About } from "@/components/sections/About";
 import { FAQ } from "@/components/sections/FAQ";
 import { ProposalForm } from "@/components/sections/ProposalForm";
@@ -111,6 +112,7 @@ export default function Home() {
         <Highlights />
         <ServiceCatalog />
         <Insurers />
+        <Testimonials />
         <About />
         <FAQ />
         <ProposalForm />

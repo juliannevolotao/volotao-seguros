@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { useServiceModal } from "@/components/providers/ServiceModalProvider";
 import { Icon } from "@/components/ui/Icon";
@@ -151,7 +152,11 @@ export function ProposalForm() {
               </p>
             )}
             <p className="text-[12.5px] leading-relaxed text-ink-400">
-              Seus dados são usados apenas para o envio da cotação.
+              Seus dados são usados apenas para o envio da cotação, conforme nossa{" "}
+              <Link href="/politica-de-privacidade" className="font-bold text-ink-500 underline hover:text-brand-600">
+                Política de Privacidade
+              </Link>
+              .
             </p>
           </form>
         </Reveal>

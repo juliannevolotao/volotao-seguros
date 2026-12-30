@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { useActiveSection } from "@/hooks/useActiveSection";
@@ -21,6 +23,7 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const progress = useScrollProgress();
   const active = useActiveSection(["topo", "servicos", "seguradoras", "sobre", "duvidas", "contato"]);
+  const isHome = usePathname() === "/";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -29,7 +32,13 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const goTo = (id: string) => {
+  // On the homepage this scrolls smoothly; from any other page (e.g. the
+  // privacy policy), the plain `/#id` href just navigates home and the
+  // browser jumps to the anchor on load, so these links stay in the markup
+  // and still make sense when clicked.
+  const goTo = (e: React.MouseEvent, id: string) => {
+    if (!isHome) return;
+    e.preventDefault();
     setMenuOpen(false);
     scrollToId(id);
   };
@@ -41,36 +50,26 @@ export function Header() {
       }`}
     >
       <div className="mx-auto flex max-w-[1180px] items-center justify-between gap-4 px-5 py-3">
-        <a
-          href="#topo"
-          onClick={(e) => {
-            e.preventDefault();
-            goTo("topo");
-          }}
-          className="flex items-center gap-2.5"
-        >
+        <Link href="/#topo" onClick={(e) => goTo(e, "topo")} className="flex items-center gap-2.5">
           <Image src="/images/logo.png" alt="Volotão Corretora de Seguros" width={2172} height={724} className="w-48" priority />
-        </a>
+        </Link>
 
         {/* Desktop nav */}
         <nav className="hidden items-center gap-6 md:flex">
           {NAV_ITEMS.map((item) => (
-            <a
+            <Link
               key={item.id}
-              href={`#${item.id}`}
-              onClick={(e) => {
-                e.preventDefault();
-                goTo(item.id);
-              }}
+              href={`/#${item.id}`}
+              onClick={(e) => goTo(e, item.id)}
               className={`relative py-1.5 text-[14.5px] font-semibold text-ink-800 transition-colors hover:text-brand-800`}
-              style={{ color: `${active === item.id ? "#2E90E0" : "inherit"}` }}
+              style={{ color: `${isHome && active === item.id ? "#2E90E0" : "inherit"}` }}
             >
               {item.label}
               {/* <span
                 className="absolute inset-x-0 -bottom-0.5 h-0.5 origin-left rounded-full bg-brand-600 transition-transform duration-300 ease-[cubic-bezier(.22,.7,.3,1)]"
                 style={{ transform: `scaleX(${active === item.id ? 1 : 0})` }}
               /> */}
-            </a>
+            </Link>
           ))}
           <a
             href={waLink()}
@@ -110,7 +109,7 @@ export function Header() {
       <div aria-hidden="true" className="h-0.5 bg-transparent">
         <div
           className="h-full bg-gradient-to-r from-brand-600 to-brand-500 transition-[width] duration-100 ease-linear"
-          style={{ width: `${(progress * 100).toFixed(2)}%` }}
+          style={{ width: `${(isHome ? progress * 100 : 0).toFixed(2)}%` }}
         />
       </div>
 
@@ -118,28 +117,22 @@ export function Header() {
       {menuOpen && (
         <nav className="flex flex-col border-t border-ink-200 bg-white px-5 pb-[18px] pt-2 md:hidden">
           {NAV_ITEMS.map((item) => (
-            <a
+            <Link
               key={item.id}
-              href={`#${item.id}`}
-              onClick={(e) => {
-                e.preventDefault();
-                goTo(item.id);
-              }}
+              href={`/#${item.id}`}
+              onClick={(e) => goTo(e, item.id)}
               className="border-b border-ink-100 py-3.5 text-base font-semibold text-ink-900 last:border-b-0"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
-          <a
-            href="#proposta"
-            onClick={(e) => {
-              e.preventDefault();
-              goTo("proposta");
-            }}
+          <Link
+            href="/#proposta"
+            onClick={(e) => goTo(e, "proposta")}
             className="mt-3.5 rounded-xl bg-brand-600 py-[15px] text-center font-bold text-white"
           >
             Solicitar Proposta
-          </a>
+          </Link>
         </nav>
       )}
     </header>

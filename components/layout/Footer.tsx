@@ -1,12 +1,13 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Icon } from "@/components/ui/Icon";
 import { siteConfig, waLink } from "@/lib/site-config";
 
 const NAV_LINKS = [
-  { href: "#servicos", label: "Serviços" },
-  { href: "#sobre", label: "Sobre" },
-  { href: "#seguradoras", label: "Seguradoras Parceiras" },
-  { href: "#proposta", label: "Solicitar Proposta" },
+  { href: "/#servicos", label: "Serviços" },
+  { href: "/#sobre", label: "Sobre" },
+  { href: "/#seguradoras", label: "Seguradoras Parceiras" },
+  { href: "/#proposta", label: "Solicitar Proposta" },
 ];
 
 const SOCIAL_LINKS = [
@@ -37,9 +38,9 @@ export function Footer() {
         <div className="flex flex-col gap-2.5">
           <strong className="text-[13px] tracking-[.12em] text-white">NAVEGAÇÃO</strong>
           {NAV_LINKS.map((link) => (
-            <a key={link.href} href={link.href} className="text-[14.5px] text-navy-100 hover:text-white">
+            <Link key={link.href} href={link.href} className="text-[14.5px] text-navy-100 hover:text-white">
               {link.label}
-            </a>
+            </Link>
           ))}
         </div>
 
@@ -73,9 +74,14 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="mx-auto flex max-w-[1180px] flex-wrap justify-between gap-2.5 border-t border-navy-700 px-5 pb-8 pt-[18px] text-[13px] text-navy-300">
+      <div className="mx-auto flex max-w-[1180px] flex-wrap items-center justify-between gap-x-5 gap-y-2.5 border-t border-navy-700 px-5 pb-8 pt-[18px] text-[13px] text-navy-300">
         <span>© {new Date().getFullYear()} {siteConfig.fullName}. Todos os direitos reservados.</span>
-        <span>CNPJ {siteConfig.cnpj}</span>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
+          <Link href="/politica-de-privacidade" className="hover:text-white">
+            Política de Privacidade
+          </Link>
+          <span>CNPJ {siteConfig.cnpj}</span>
+        </div>
       </div>
     </footer>
   );
