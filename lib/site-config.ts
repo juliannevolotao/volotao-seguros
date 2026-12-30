@@ -18,6 +18,7 @@ export const siteConfig = {
     region: "Baixada Santista",
   },
   googleMapsUrl: "https://maps.app.goo.gl/W4TPCz37afyACteF8",
+  cnpj: "09.340.558/0001-90",
   hours: "Segunda a sexta, das 9h às 18h",
   social: {
     instagram: "https://www.instagram.com/volotaoseguros",

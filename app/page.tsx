@@ -30,6 +30,7 @@ const structuredData = {
       url: siteUrl,
       telephone: siteConfig.phones[0],
       email: siteConfig.contactEmail,
+      taxID: siteConfig.cnpj,
       address: {
         "@type": "PostalAddress",
         streetAddress: siteConfig.address.line1,

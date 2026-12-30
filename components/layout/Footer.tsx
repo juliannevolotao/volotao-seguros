@@ -75,7 +75,7 @@ export function Footer() {
 
       <div className="mx-auto flex max-w-[1180px] flex-wrap justify-between gap-2.5 border-t border-navy-700 px-5 pb-8 pt-[18px] text-[13px] text-navy-300">
         <span>© {new Date().getFullYear()} {siteConfig.fullName}. Todos os direitos reservados.</span>
-        <span>CNPJ 00.000.000/0001-00 · SUSEP 000000000</span>
+        <span>CNPJ {siteConfig.cnpj}</span>
       </div>
     </footer>
   );

@@ -35,6 +35,7 @@ export async function GET() {
 - E-mail: ${siteConfig.contactEmail}
 - Horário de atendimento: ${siteConfig.hours}
 - Instagram: ${siteConfig.social.instagram}
+- CNPJ: ${siteConfig.cnpj}
 
 ## Seguradoras parceiras
 ${siteConfig.insurers.map((i) => `- ${i.name}`).join("\n")}
