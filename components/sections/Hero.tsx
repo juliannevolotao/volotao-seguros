@@ -38,7 +38,8 @@ export function Hero() {
               +{siteConfig.yearsInMarket} ANOS DE MERCADO
             </span>
             <h1 className="mt-5 text-[clamp(34px,5.4vw,56px)] font-extrabold leading-[1.06] tracking-tight text-[#0F2138]">
-              Mais de {siteConfig.yearsInMarket} anos protegendo o que é importante para você
+              Corretora de seguros e consórcio em {siteConfig.serviceArea.cities.join(" e ")} — há
+              mais de {siteConfig.yearsInMarket} anos protegendo o que é importante para você
             </h1>
             <p className="mt-5 max-w-[520px] text-[clamp(16px,1.6vw,19px)] leading-relaxed text-ink-700">
               Consórcio, seguro de veículo e seguro saúde são o nosso forte — e o portfólio vai

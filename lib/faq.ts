@@ -37,4 +37,14 @@ export const FAQ_ITEMS: FaqItem[] = [
     question: "A Volotão atende apenas São Vicente?",
     answer: `Não. Nossa sede fica em São Vicente, mas atendemos também ${siteConfig.serviceArea.cities.filter((c) => c !== "São Vicente").join(", ")} e demais cidades da ${siteConfig.serviceArea.region}. Fale com a gente pelo WhatsApp informando sua cidade para confirmarmos o atendimento.`,
   },
+  {
+    question: "Vocês fazem consórcio em Santos?",
+    answer:
+      "Sim. Fazemos consórcio de veículos, imóveis, motos e serviços para quem mora ou tem negócio em Santos, além de São Vicente e demais cidades da Baixada Santista. Fale com a gente pelo WhatsApp para simular o valor da parcela e as opções de grupo disponíveis.",
+  },
+  {
+    question: "Como contratar consórcio em São Vicente com a Volotão?",
+    answer:
+      "É simples: fale com a gente pelo WhatsApp ou preencha o formulário de proposta informando que tem interesse em consórcio. Explicamos as opções de veículos, imóveis, motos e serviços disponíveis e ajudamos a escolher o grupo e o valor de parcela que cabem no seu orçamento.",
+  },
 ];
