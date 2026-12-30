@@ -22,8 +22,7 @@ export const siteConfig = {
   hours: "Segunda a sexta, das 9h às 18h",
   social: {
     instagram: "https://www.instagram.com/volotaoseguros",
-    facebook: "#",
-    linkedin: "#",
+    facebook: "https://www.facebook.com/share/1FvPPnRmmV/",
   },
   insurers: [
     { name: "Porto Seguro", logo: "/images/insurers/porto-seguro.png", width: 447, height: 135 },

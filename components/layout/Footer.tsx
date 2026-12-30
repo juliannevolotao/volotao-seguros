@@ -13,7 +13,6 @@ const NAV_LINKS = [
 const SOCIAL_LINKS = [
   { icon: "instagram" as const, label: "Instagram", href: siteConfig.social.instagram },
   { icon: "facebook" as const, label: "Facebook", href: siteConfig.social.facebook },
-  { icon: "linkedin" as const, label: "LinkedIn", href: siteConfig.social.linkedin },
   { icon: "whatsapp" as const, label: "WhatsApp", href: waLink() },
 ];
 

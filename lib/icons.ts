@@ -36,7 +36,6 @@ export const ICON_PATHS = {
   clock: "M12 20.5a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17z M12 7v5l3.5 2",
   instagram: "M4 4h16v16H4z M12 8.4a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2z M17 7.2h.01",
   facebook: "M14.5 8.5H17V5h-2.5A3.5 3.5 0 0 0 11 8.5V11H8.5v3.5H11V21h3.5v-6.5H17L17.5 11H14.5V8.8z",
-  linkedin: "M6 10v8M6 6.5h.01M11 18v-4.2a2.3 2.3 0 0 1 4.6 0V18M11 10v8",
 } as const;
 
 export type IconName = keyof typeof ICON_PATHS;

@@ -14,11 +14,6 @@ const SOCIAL_LINKS = [
     label: "Facebook",
     href: siteConfig.social.facebook,
   },
-  {
-    icon: "linkedin" as const,
-    label: "LinkedIn",
-    href: siteConfig.social.linkedin,
-  },
   { icon: "whatsapp" as const, label: "WhatsApp", href: waLink() },
 ];
 
