@@ -52,6 +52,7 @@ export const siteConfig = {
 
 export function waLink(text?: string) {
   const num = siteConfig.whatsappNumber.replace(/\D/g, "");
-  const message = text || "Olá! Gostaria de solicitar uma proposta de seguro.";
+  const base = text || "Olá! Gostaria de solicitar uma proposta de seguro.";
+  const message = `${base} (Vim pelo site da Volotão)`;
   return `https://wa.me/${num}?text=${encodeURIComponent(message)}`;
 }
